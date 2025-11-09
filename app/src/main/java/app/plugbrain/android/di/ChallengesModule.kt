@@ -47,54 +47,54 @@ import org.koin.dsl.bind
 import org.koin.dsl.module
 
 val challengesModule = module {
-  factory { AdditionPlusZeroOrOneChallenge() } bind Challenge::class
-  factory { AdditionUnderFiveChallenge() } bind Challenge::class
-  factory { AdditionUnderTenChallenge() } bind Challenge::class
-  factory { AdditionOneAndTwoDigitsChallenge() } bind Challenge::class
-  factory { AdditionTwoDigitsCarryFreeChallenge() } bind Challenge::class
-  factory { AdditionTwoDigitsWithCarryChallenge() } bind Challenge::class
-  factory { AdditionThreeDigitsChallenge() } bind Challenge::class
-  factory { AdditionFourDigitsChallenge() } bind Challenge::class
-  factory { AdditionFiveDigitsChallenge() } bind Challenge::class
+  single { AdditionPlusZeroOrOneChallenge() } bind Challenge::class
+  single { AdditionUnderFiveChallenge() } bind Challenge::class
+  single { AdditionUnderTenChallenge() } bind Challenge::class
+  single { AdditionOneAndTwoDigitsChallenge() } bind Challenge::class
+  single { AdditionTwoDigitsCarryFreeChallenge() } bind Challenge::class
+  single { AdditionTwoDigitsWithCarryChallenge() } bind Challenge::class
+  single { AdditionThreeDigitsChallenge() } bind Challenge::class
+  single { AdditionFourDigitsChallenge() } bind Challenge::class
+  single { AdditionFiveDigitsChallenge() } bind Challenge::class
 
-  factory { SubtractFromZeroChallenge() } bind Challenge::class
-  factory { SubtractFromSelfChallenge() } bind Challenge::class
-  factory { SubtractUnderFiveChallenge() } bind Challenge::class
-  factory { SubtractOneDigitChallenge() } bind Challenge::class
-  factory { SubtractTwoFromOneDigitChallenge() } bind Challenge::class
-  factory { SubtractTwoDigitsNoBorrowChallenge() } bind Challenge::class
-  factory { SubtractTwoDigitsChallenge() } bind Challenge::class
-  factory { SubtractThreeFromTwoDigitsChallenge() } bind Challenge::class
-  factory { SubtractThreeDigitsChallenge() } bind Challenge::class
-  factory { SubtractFourDigitsChallenge() } bind Challenge::class
+  single { SubtractFromZeroChallenge() } bind Challenge::class
+  single { SubtractFromSelfChallenge() } bind Challenge::class
+  single { SubtractUnderFiveChallenge() } bind Challenge::class
+  single { SubtractOneDigitChallenge() } bind Challenge::class
+  single { SubtractTwoFromOneDigitChallenge() } bind Challenge::class
+  single { SubtractTwoDigitsNoBorrowChallenge() } bind Challenge::class
+  single { SubtractTwoDigitsChallenge() } bind Challenge::class
+  single { SubtractThreeFromTwoDigitsChallenge() } bind Challenge::class
+  single { SubtractThreeDigitsChallenge() } bind Challenge::class
+  single { SubtractFourDigitsChallenge() } bind Challenge::class
 
-  factory { MultiplicationByZeroOrOneChallenge() } bind Challenge::class
-  factory { MultiplicationByTenChallenge() } bind Challenge::class
-  factory { MultiplicationByTwoChallenge() } bind Challenge::class
-  factory { MultiplicationByFiveChallenge() } bind Challenge::class
-  factory { MultiplicationByElevenChallenge() } bind Challenge::class
-  factory { MultiplicationSingleDigitChallenge() } bind Challenge::class
-  factory { MultiplicationSingleDigitByMultipleTenChallenge() } bind Challenge::class
-  factory { MultiplicationSingleByDoubleDigitChallenge() } bind Challenge::class
-  factory { MultiplicationSingleByThreeMultipleTenDigitChallenge() } bind Challenge::class
-  factory { MultiplicationSingleByThreeDigitChallenge() } bind Challenge::class
-  factory { MultiplicationDoubleByDoubleDigitChallenge() } bind Challenge::class
-  factory { MultiplicationTwoByThreeDigitChallenge() } bind Challenge::class
-  factory { MultiplicationThreeByThreeDigitChallenge() } bind Challenge::class
-  factory { MultiplicationThreeByFourDigitChallenge() } bind Challenge::class
-  factory { MultiplicationFourByFourDigitChallenge() } bind Challenge::class
+  single { MultiplicationByZeroOrOneChallenge() } bind Challenge::class
+  single { MultiplicationByTenChallenge() } bind Challenge::class
+  single { MultiplicationByTwoChallenge() } bind Challenge::class
+  single { MultiplicationByFiveChallenge() } bind Challenge::class
+  single { MultiplicationByElevenChallenge() } bind Challenge::class
+  single { MultiplicationSingleDigitChallenge() } bind Challenge::class
+  single { MultiplicationSingleDigitByMultipleTenChallenge() } bind Challenge::class
+  single { MultiplicationSingleByDoubleDigitChallenge() } bind Challenge::class
+  single { MultiplicationSingleByThreeMultipleTenDigitChallenge() } bind Challenge::class
+  single { MultiplicationSingleByThreeDigitChallenge() } bind Challenge::class
+  single { MultiplicationDoubleByDoubleDigitChallenge() } bind Challenge::class
+  single { MultiplicationTwoByThreeDigitChallenge() } bind Challenge::class
+  single { MultiplicationThreeByThreeDigitChallenge() } bind Challenge::class
+  single { MultiplicationThreeByFourDigitChallenge() } bind Challenge::class
+  single { MultiplicationFourByFourDigitChallenge() } bind Challenge::class
 
-  factory { MissingAdditionChallenge() } bind Challenge::class
-  factory { MissingSubtractionChallenge() } bind Challenge::class
-  factory { MissingMultiplicationChallenge() } bind Challenge::class
-  factory { MissingDivisionChallenge() } bind Challenge::class
+  single { MissingAdditionChallenge() } bind Challenge::class
+  single { MissingSubtractionChallenge() } bind Challenge::class
+  single { MissingMultiplicationChallenge() } bind Challenge::class
+  single { MissingDivisionChallenge() } bind Challenge::class
 
-  factory { SquareChallengeEasyTwoThroughFive() } bind Challenge::class
-  factory { SquareChallengeMediumSixThroughTen() } bind Challenge::class
-  factory { SquareChallengeHardElevenThroughTwenty() } bind Challenge::class
+  single { SquareChallengeEasyTwoThroughFive() } bind Challenge::class
+  single { SquareChallengeMediumSixThroughTen() } bind Challenge::class
+  single { SquareChallengeHardElevenThroughTwenty() } bind Challenge::class
   // New generated challenges will be added here, do not remove
 
-  factory {
+  single {
     ChallengeFactory(
       getAll<Challenge>().map { instance ->
         { get(instance::class) }
